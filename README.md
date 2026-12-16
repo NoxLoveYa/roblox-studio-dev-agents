@@ -1,85 +1,76 @@
 # roblox-studio-dev-agents
 
-OpenCode / OpenChamber agents for building a Roblox game with Claude and DeepSeek. Switch to the `roblox-studio-dev`
-agent and prompt as usual: it splits each request by kind of work and hands every part to a subagent whose model and
-effort are fixed in its file, so the right model does each job whatever model you would otherwise have picked.
+OpenCode / OpenChamber agents for building a Roblox game. Pick `rbx-orchestrator` in a game folder and prompt as usual.
+It is the [opencode-agents](https://github.com/NoxLoveYa/opencode-agents) Orchestrator plus Roblox rules: it sends map,
+modelling and video work to the Roblox specialists below, and everything else (code, review, design, git, web,
+writing) to the opencode-agents workers, with the Roblox rules quoted into each brief.
 
 | Work | Agent | Model, effort |
 |------|-------|---------------|
-| Dispatch, game design, planning, architecture, small edits, the commit | `roblox-studio-dev` (primary) | Opus 5.5, high |
-| Routine coding: tool and Studio scripts, kit fixes, features with a decided design, refactors, audit fixes | `dev-coder` | Sonnet 5.5, high |
-| Hard coding: new systems, debugging an unknown cause, networking, saves, security, performance | `dev-coder-deep` | Opus 5.5, high |
-| Review: read-only audit of code that touches remotes, saves, purchases or cross-server data | `dev-audit` | Opus 5.5, high |
-| Research: questions and option comparisons from the code, docs and web | `dev-research` | Opus 5.5, medium |
-| Modelling and animation: plans, briefs, checks renders and asserts | `dev-model-lead` | Opus 5.5, high |
-| Modelling and animation: builds in Blender or Blockbench | `dev-modeller` | DeepSeek V4.1 Flash Free (OpenCode), high |
-| The same, when the free model is rate-limited | `dev-modeller-go` | DeepSeek V4.1 Flash (OpenCode Go), high |
-| Map assembly: layout, placing models, terrain, dressing | `dev-map` | Opus 5.5, high |
-| Showcase videos, trailers, pitch reels, in-game cinematics: plan, stage, record, edit | `dev-video` | Opus 5.5, high |
-| Mechanical: decided edits across many files, re-runs, exports, docs write-back, bulk git work, status | `dev-mechanic` | Haiku 5.5 |
+| Dispatch, game design, planning, architecture, small edits, the commit | `rbx-orchestrator` (primary) | Opus 5.5, high |
+| Map assembly: layout, placing models, terrain, dressing | `rbx-map` | Opus 5.5, high |
+| Models, rigs, clips and textures: plans and builds in Blockbench or Blender | `rbx-modeller` | Opus 5.5, high |
+| Showcase videos, trailers, pitch reels, in-game cinematics: plan, stage, record, edit | `rbx-video` | Opus 5.5, high |
+| Code (Studio and tool scripts, systems, audit fixes), review, design, git, web, writing | opencode-agents: `dev`, `audit`, `design`, `chores`, `web`, `writer` | see that repo |
 
 ## Install
 
 ```powershell
-./install.ps1                              # the agents, for every project
-./install.ps1 -Project D:\Games\MyGame     # and, for that game: the skills and the Studio and Blender tools
+git clone --recurse-submodules https://github.com/NoxLoveYa/roblox-studio-dev-agents.git
+./install.ps1                              # the opencode-agents pack, for every project
+./install.ps1 -Project D:\Games\MyGame     # and, for that game: the rbx-* agents, the skills and the Studio and Blender tools
 ```
 
-The first line copies `agents/*.md` to `~/.config/opencode/agents/`. OpenCode picks them up without a restart; pick
-`roblox-studio-dev` in the agent list.
+The first line installs the opencode-agents pack from the `opencode-agents` submodule into `~/.config/opencode/`, and
+removes Roblox agents an older version installed there.
 
-`-Project` writes `<game>/.opencode/opencode.jsonc`, which turns on for that folder only:
+`-Project` turns the Roblox side on for that folder only:
 
-- the [Game Maker skills](https://github.com/Brainrot-Corp/Game-Maker-Skills), read straight from a checkout next to
-  this repo (cloned there when missing; `-SkillsRepo <path>` names another one), so a `git pull` in it updates them;
-- the Roblox Studio MCP server (built into Studio: enable it under Assistant > Settings > MCP Servers) and the Blender
-  MCP server (`pip install blender-mcp`); `-Blockbench` adds Blockbench's.
+- `<game>/.opencode/agents/`: the rbx-* agents. `rbx-orchestrator.md` is built from the opencode-agents Orchestrator
+  and this repo's Roblox section.
+- `<game>/.opencode/opencode.jsonc`:
+  - the [Game Maker skills](https://github.com/Brainrot-Corp/Game-Maker-Skills), read straight from a checkout next to
+    this repo (cloned there when missing; `-SkillsRepo <path>` names another one), so a `git pull` in it updates them;
+  - the Roblox Studio MCP server (built into Studio: enable it under Assistant > Settings > MCP Servers) and the
+    Blender MCP server (`pip install blender-mcp`); `-Blockbench` adds Blockbench's;
+  - Studio permissions for the read-only workers: `audit` and `web` may not edit, insert, generate, upload, save, call
+    Open Cloud or start Play in this game.
 
-The file holds paths of your machine, so the script lists it in the game's `.git/info/exclude`: it is never committed.
-Give several folders at once (`-Project D:\A, D:\B`); `-Force` replaces an existing file. Outside a set-up game folder
-the skills and the servers stay off, so they cost no context and start no processes in your other projects.
+Both hold paths of your machine, so the script lists them in the game's `.git/info/exclude`: they are never
+committed. Give several folders at once (`-Project D:\A, D:\B`); `-Force` replaces an existing `opencode.jsonc` (the
+agents are always refreshed). Outside a set-up game folder the Roblox agents, skills and servers stay off, so they
+cost no context and start no processes in your other projects.
 
 Other switches: `-GlobalSkills` installs the skills for every project instead (`-Link` links them to the checkout
-rather than copying), and `-Check` only rebuilds and checks the agent files.
+rather than copying), and `-Check` only rebuilds and checks the agent files. To take a newer opencode-agents, run
+`git submodule update --remote opencode-agents`, commit the new pointer, and install again.
 
 ## Models
 
-The ids use the Claude Agent provider (`claude-agent/opus`, `claude-agent/sonnet`, `claude-agent/haiku`) and OpenCode
-for DeepSeek. To save usage, `dev-model-lead` sends every brief to the free `dev-modeller` first and moves it to the
-paid `dev-modeller-go` only when the free model hits its rate or usage limit; the next brief tries the free one again.
-On another provider, change the `model:` line in each file to that provider's id; the part after `#` is the effort.
+Every agent uses the Claude Agent provider (`claude-agent/opus`, `claude-agent/sonnet`, `claude-agent/haiku`); the
+part after `#` is the effort. On another provider, change the `model:` line in each file.
 
 ## How a request runs
 
-- The dispatcher splits the request by the table above and dispatches independent parts together. Studio, Blender and
-  Blockbench each do one thing at a time, so only parts on different apps, or on files only, run in parallel.
-- Code that touches remotes, saves, purchases or cross-server data goes through `dev-audit` before the commit. All its
-  findings go to one new coder session, which fixes them all and runs the checks once.
+- The orchestrator splits the request by its routing table and dispatches independent parts together. Studio,
+  Blender and Blockbench each do one thing at a time, so only parts on different apps, or on repo files only, run in
+  parallel.
+- Code that touches remotes, saves, purchases or cross-server data goes through `audit`, briefed with the Roblox
+  checklist, before the commit. All its findings go to one new `dev` session, which fixes them all and runs the checks
+  once.
 - Checks stay minimal: it compiles, the log is clean, the project's existing check scripts run once in Edit. Play runs,
   captures and performance measures only when you ask for them. You test by hand.
-- A part that takes one or two edits to repo files the dispatcher makes itself, and it commits once the checks pass:
-  briefing those costs more than doing them.
-
-## How it stays on the right models
-
-- Each subagent's model is set in its file, not chosen at run time.
-- The dispatcher may only spawn the role agents; `dev-model-lead` spawns the modelling workers. No other agent
-  re-dispatches its own work.
-- Briefs are self-contained and results are checked before they are reported. One subagent session does one brief
-  and is never resumed: a change, a fix or a re-audit goes to a new session with a rebuilt brief, each sized to fit in
-  200k tokens, and a running subagent finishes its brief whatever its context size.
-- A model that can't be reached is reported to you; no agent silently does another role's work.
-- Your project's `AGENTS.md` wins where it sets its own roles, models or rules. An explicit instruction for one task
-  ("do it yourself", another model) wins for that task.
+- A part that takes one or two edits to repo files the orchestrator makes itself, and it commits once the checks pass.
 
 ## What the agents may not do
 
-Rules in each file's `permissions`, not only in its prompt:
+Rules in `permissions`, not only in prompts:
 
-- `dev-audit` and `dev-research` cannot edit files or scripts, insert or generate assets, save the place or start Play.
-- Uploads and Open Cloud calls (`upload_image`, `open_cloud_invoke`) ask you first; the modelling workers and
-  `dev-video` cannot make them at all. `dev-video` cannot save the place.
-- `dev-mechanic` asks before a force-push, `git reset --hard`, `git clean`, a branch delete, a restore or a stash drop.
+- `audit` and `web` cannot change a place, save it, upload, call Open Cloud or start Play in a set-up game folder.
+- `rbx-modeller` and `rbx-video` cannot upload or call Open Cloud; `rbx-video` cannot save the place; `rbx-modeller`
+  cannot push.
+- `chores` asks before a force-push, `git reset --hard`, `git clean`, a branch delete, a restore or a stash drop
+  (opencode-agents).
 
 ## Skills
 
@@ -92,10 +83,10 @@ the Studio MCP for current engine APIs.
 
 ## Change an agent
 
-1. Edit `agents/<name>.md`. The rules every agent shares (waiting, sessions, speed, tools, Studio) live once in
-   `shared/` and sit between `<!-- shared:name -->` markers in the agent files: edit them in `shared/`.
-2. A new agent: write its file with a `description` that says what it does and its model (the dispatcher routes by
-   it), add it to the `permissions` of the agent that may spawn it, and add a row to the table above.
-3. Run `./install.ps1`. It copies the shared rules into every agent file, gives `dev-modeller-go` the body of
-   `dev-modeller`, fails if an agent allows a subagent that does not exist or if no agent may spawn a subagent, then
-   installs.
+1. Edit `agents/<name>.md`. The rules every agent shares (waiting, sessions, speed, tools, Studio, safety) live once
+   in `shared/` and sit between `<!-- shared:name -->` markers in the agent files: edit them in `shared/`. Generic
+   orchestration rules live in opencode-agents' `Orchestrator.md`.
+2. A new agent: write its file with a `description` that says what it does and its model (the orchestrator routes by
+   it), and add a row to the table above. `install.ps1` adds it to the orchestrator's allow list.
+3. Run `./install.ps1 -Project <game folder>`. It copies the shared rules into every agent file, fails if an agent
+   allows a subagent that does not exist or if no agent may spawn a subagent, then installs.
