@@ -79,7 +79,9 @@ their report when one is missing: `roblox-game` (the hub, routes to the rest), `
 `roblox-studio-mcp`, `roblox-ui-system`, `game-profile`, `game-design-doc`, `economy-balancing`,
 `roblox-monetization`, `blender-model-brief`, `hub-map-design`, `roblox-showcase-video`, `lighting-and-camera`,
 `cinematics-and-onboarding`. When Studio is connected they also read Roblox's own skills and best practices through
-the Studio MCP for current engine APIs.
+the Studio MCP for current engine APIs. Blender technique and styles come from
+[blender-dev-agents](https://github.com/NoxLoveYa/blender-dev-agents), installed once for every project;
+`rbx-modeller` loads its `blender-hub` skill.
 
 ## Change an agent
 

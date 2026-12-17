@@ -52,7 +52,9 @@ For your own design work load `roblox-game` first (it routes to the others), the
 and `game-design-doc` for design, `roblox-architecture` for architecture, `economy-balancing` for numbers,
 `roblox-monetization` for anything sold, `roblox-ui-system` for screens. Every brief names the skills its agent loads:
 `roblox-game` and `roblox-studio-mcp` for any Studio or Luau work. A skill that does not load: say so in your answer,
-with `install.ps1 -Project <game folder>` as the fix.
+with `install.ps1 -Project <game folder>` as the fix. Briefs to `rbx-modeller` name `blender-model-brief`,
+`blender-hub` and the style id from `blender-style-lexicon`. For Blender lessons or hands-on Blender sessions, point
+the owner to the `blender` primary agent (blender-dev-agents); it is not a subagent.
 
 <!-- shared:studio -->
 When the Studio MCP is connected, Roblox's own skills (`list_roblox_skills`, then `get_roblox_skill`) and
