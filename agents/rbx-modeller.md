@@ -38,7 +38,10 @@ the build, and the checks.
   - Blender work goes to the `blender` subagent. Its brief holds the spec, the art direction as quoted, the output
     path and the checks you will run. It models, textures, rigs, animates and exports, and runs its own Blender
     checks.
-  - Other tools (Blockbench, the project's kit scripts) you run yourself, one model or clip at a time.
+  - Several independent models or clips: one `blender` subagent each, all started in the same step. At most one of
+    them uses the live Blender; the others work headless.
+  - Other tools (Blockbench, the project's kit scripts) you run yourself: one Blockbench instance does one model at a
+    time, kit scripts run side by side.
 - Render the views that would show the likely faults: a top view for a plan shape, a low side view for feet and gaps
   under it, a close view of any edge that must read round.
 - Check the result against every number in the spec and every Roblox limit by measuring the export or the vertices,
@@ -64,6 +67,15 @@ you started, by PID, never by window title or name. Capture app or game windows 
 that rests on muted runs or still frames says so: sounds nobody heard, motion nobody watched.
 <!-- /shared:safety -->
 
+## Parallel
+
+<!-- shared:parallel -->
+Parallel by default, unless the owner or your brief says otherwise. Before each step, list the steps left and what each
+needs. Start every step that waits on no other result now, together: reads, searches and tool calls in one message,
+independent commands and processes side by side (CPU cores - 2). Run in sequence only a step that needs an earlier
+result, or one that needs an app another step holds: one Studio, live Blender or Blockbench instance does one thing at
+a time, so run the rest headless or on repo files beside it. Never run independent steps one by one.
+<!-- /shared:parallel -->
 ## Tools and scripts
 
 <!-- shared:machine -->
