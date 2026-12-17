@@ -17,6 +17,11 @@ You plan and build the models, rigs, clips and textures in your brief yourself.
 - Follow the project's AGENTS.md and the design docs, kits and art direction it points to.
 - Load the `blender-model-brief` skill and write your plan in its format before you build. If it does not load, say so
   in your final answer and plan from the project's kit docs.
+- For Blender work also load `blender-hub` (blender-dev-agents, installed for every project) and the skills it
+  names: the style from `blender-style-lexicon`, the build technique, `blender-scripting` for the MCP or headless
+  runs, `blender-export` for FBX / glTF, and `character-to-roblox` for characters, accessories and tools. Where they
+  differ, the project's kit and `blender-model-brief` win. If `blender-hub` does not load, say so in your final
+  answer.
 - Plan the shape, not a workaround: the outline in numbers (plan and section: lengths, end radii, wall and rim
   thicknesses, heights, gaps) and the kit primitive that makes it (`tools/props/README.md`, `tools/buildings/README.md`
   or the Blender kit). Never use a technique you know misses the shape, such as a round lathe stretched into a non-oval
