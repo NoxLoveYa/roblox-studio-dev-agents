@@ -7,7 +7,7 @@ Installs the opencode-agents pack for every project, and sets a Roblox game fold
 Installs the opencode-agents pack (submodule) into ~/.config/opencode and removes retired Roblox agents from there.
 
 .EXAMPLE
-./install.ps1 -Project D:\Games\MyGame
+./install.ps1 -Project <path-to-your-game>
 Also turns on, for that game only, the rbx-* agents, the Game Maker skills and the Roblox Studio and Blender MCP
 servers.
 

@@ -18,7 +18,7 @@ writing) to the opencode-agents workers, with the Roblox rules quoted into each 
 ```powershell
 git clone --recurse-submodules https://github.com/NoxLoveYa/roblox-studio-dev-agents.git
 ./install.ps1                              # the opencode-agents pack, for every project
-./install.ps1 -Project D:\Games\MyGame     # and, for that game: the rbx-* agents, the skills and the Studio and Blender tools
+./install.ps1 -Project <path-to-your-game>     # and, for that game: the rbx-* agents, the skills and the Studio and Blender tools
 ```
 
 The first line installs the opencode-agents pack from the `opencode-agents` submodule into `~/.config/opencode/`, and
@@ -37,7 +37,7 @@ removes Roblox agents an older version installed there.
     Open Cloud or start Play in this game.
 
 Both hold paths of your machine, so the script lists them in the game's `.git/info/exclude`: they are never
-committed. Give several folders at once (`-Project D:\A, D:\B`); `-Force` replaces an existing `opencode.jsonc` (the
+committed. Give several folders at once (`-Project <game-a>, <game-b>`); `-Force` replaces an existing `opencode.jsonc` (the
 agents are always refreshed). Outside a set-up game folder the Roblox agents, skills and servers stay off, so they
 cost no context and start no processes in your other projects.
 
