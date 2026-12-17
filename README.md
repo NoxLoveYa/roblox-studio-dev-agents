@@ -9,7 +9,7 @@ writing) to the opencode-agents workers, with the Roblox rules quoted into each 
 |------|-------|---------------|
 | Dispatch, game design, planning, architecture, small edits, the commit | `rbx-orchestrator` (primary) | Opus 5.5, high |
 | Map assembly: layout, placing models, terrain, dressing | `rbx-map` | Opus 5.5, high |
-| Models, rigs, clips and textures: plans and builds in Blockbench or Blender | `rbx-modeller` | Opus 5.5, high |
+| Models, rigs, clips and textures, Roblox side: spec, limits, checks; Blender builds go to `blender` | `rbx-modeller` | Opus 5.5, high |
 | Showcase videos, trailers, pitch reels, in-game cinematics: plan, stage, record, edit | `rbx-video` | Opus 5.5, high |
 | Code (Studio and tool scripts, systems, audit fixes), review, design, git, web, writing | opencode-agents: `dev`, `audit`, `design`, `chores`, `web`, `writer` | see that repo |
 
@@ -79,9 +79,9 @@ their report when one is missing: `roblox-game` (the hub, routes to the rest), `
 `roblox-studio-mcp`, `roblox-ui-system`, `game-profile`, `game-design-doc`, `economy-balancing`,
 `roblox-monetization`, `blender-model-brief`, `hub-map-design`, `roblox-showcase-video`, `lighting-and-camera`,
 `cinematics-and-onboarding`. When Studio is connected they also read Roblox's own skills and best practices through
-the Studio MCP for current engine APIs. Blender technique and styles come from
+the Studio MCP for current engine APIs. Blender builds go to the `blender` agent of
 [blender-dev-agents](https://github.com/NoxLoveYa/blender-dev-agents), installed once for every project;
-`rbx-modeller` loads its `blender-hub` skill.
+`rbx-modeller` calls it as a subagent.
 
 ## Change an agent
 

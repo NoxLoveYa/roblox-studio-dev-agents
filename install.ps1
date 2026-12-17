@@ -81,7 +81,8 @@ foreach ($file in Get-ChildItem $agentsDir -Filter *.md) {
 
 # 2. Check the agents: every subagent an agent may spawn exists, and every rbx-* subagent can be spawned by someone.
 $agents = Get-ChildItem $agentsDir -Filter *.md
-$names = @($agents | ForEach-Object BaseName) + @($baseAgents | ForEach-Object BaseName)
+# `blender` comes from blender-dev-agents, installed for every project; step 3 warns when it is missing.
+$names = @($agents | ForEach-Object BaseName) + @($baseAgents | ForEach-Object BaseName) + "blender"
 $spawnable = @{}
 $problems = @()
 foreach ($file in $agents) {
@@ -112,8 +113,8 @@ if ($Check) { return }
 # 3. Every project: the opencode-agents pack. The Roblox agents are per game folder (step 6); remove the global copies
 #    an older version of this script installed, so they stop showing in every session.
 & (Join-Path $base "install.ps1")
-if (-not (Test-Path (Join-Path $HOME ".config/opencode/skills/blender-hub/SKILL.md"))) {
-    Write-Warning "blender-dev-agents is not installed: rbx-modeller's Blender work runs without the Blender skills."
+if (-not (Test-Path (Join-Path $HOME ".config/opencode/agents/blender.md"))) {
+    Write-Warning "blender-dev-agents is not installed: rbx-modeller has no blender agent for Blender builds."
 }
 $config = Join-Path $HOME ".config/opencode"
 $retired = "roblox-studio-dev", "dev-coder", "dev-coder-deep", "dev-audit", "dev-research", "dev-mechanic",

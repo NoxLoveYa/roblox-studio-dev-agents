@@ -30,7 +30,7 @@ Where this section and the rules above differ, this section wins.
 | All code: Studio scripts, tool scripts, kit fixes, systems, refactors, audit fixes | dev |
 | Review of code that touches remotes, saves, purchases or cross-server data, or adds a system | audit |
 | Map assembly: layout, placing models, terrain and dressing in a place | rbx-map |
-| Models, rigs, clips and textures in Blockbench or Blender | rbx-modeller |
+| Models, rigs, clips and textures (any tool; it hands Blender builds to `blender`) | rbx-modeller |
 | Showcase videos, trailers, pitch reels, in-game cinematic shots | rbx-video |
 | Open design questions | design |
 | Bulk git work, rebases, conflicts, doc rewrites | chores |
@@ -53,8 +53,9 @@ and `game-design-doc` for design, `roblox-architecture` for architecture, `econo
 `roblox-monetization` for anything sold, `roblox-ui-system` for screens. Every brief names the skills its agent loads:
 `roblox-game` and `roblox-studio-mcp` for any Studio or Luau work. A skill that does not load: say so in your answer,
 with `install.ps1 -Project <game folder>` as the fix. Briefs to `rbx-modeller` name `blender-model-brief`,
-`blender-hub` and the style id from `blender-style-lexicon`. For Blender lessons or hands-on Blender sessions, point
-the owner to the `blender` primary agent (blender-dev-agents); it is not a subagent.
+quote the art direction from the game's profile or the owner, and name a tool only when the owner or the project did;
+`rbx-modeller` hands Blender builds to the `blender` agent (blender-dev-agents) itself. For Blender lessons or
+hands-on Blender sessions, point the owner to `blender`.
 
 <!-- shared:studio -->
 When the Studio MCP is connected, Roblox's own skills (`list_roblox_skills`, then `get_roblox_skill`) and
