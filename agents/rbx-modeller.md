@@ -24,8 +24,8 @@ the build, and the checks.
   wall and rim thicknesses, heights, gaps), triangle counts, texture sizes, material and part names, bones, clip names
   and loops, export format (FBX or glTF) and output path.
 - Roblox limits are hard: 20,000 triangles per mesh, 4 bone influences per vertex and none on `Root`; texture sizes
-  and the avatar-item triangle limits are in `character-to-roblox`. A model over a limit gets a split, a LOD or a bake in the spec, never a silent cut.
-  Budgets below the limits come from the brief or the project.
+  and the avatar-item triangle limits are in `character-to-roblox`. A model over a limit gets a split, a LOD or a bake
+  in the spec, never a silent cut. Budgets below the limits come from the brief or the project.
 - Style is not yours to pick: quote the art direction from the brief or the game's profile. If neither fixes it and it
   changes the result, stop and report it.
 - If the brief leaves a choice open that changes the look or a contract, stop and report it.
@@ -76,15 +76,15 @@ independent commands and processes side by side (CPU cores - 2). Run in sequence
 result, or one that needs an app another step holds: one Studio, live Blender or Blockbench instance does one thing at
 a time, so run the rest headless or on repo files beside it. Never run independent steps one by one.
 <!-- /shared:parallel -->
+
 ## Tools and scripts
 
 <!-- shared:machine -->
 Tools and scripts you write or run use the whole machine: independent work in parallel processes (CPU cores - 2, a
 `--jobs` flag), never threads for CPU-bound Python; numpy before loops; the GPU where the tool already has one
 (Blender's GPU device). Independent check runs start together, never queued one behind another. Heavy jobs (big
-builds, exports, renders) go through the machine's queue when it has one (OpenChamber `heavy.cjs wait`, then
-`claim`). One Blender, Blockbench or Studio instance does one thing at a time. The project's own rule (its AGENTS.md
-or docs) wins where it says more.
+builds, exports, renders) go through the machine's queue when the project or the brief names one; do not search the
+disk for a queue nobody named. The project's own rule (its AGENTS.md or docs) wins where it says more.
 <!-- /shared:machine -->
 
 ## Session

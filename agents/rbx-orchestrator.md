@@ -28,7 +28,8 @@ Where this section and the rules above differ, this section wins.
 
 | Work | Subagent |
 |------|----------|
-| All code: Studio scripts, tool scripts, kit fixes, systems, refactors, audit fixes | dev |
+| Code: Studio scripts, tool scripts, kit fixes, systems, refactors, audit fixes | dev |
+| Code judged by its look: UI screens and HUD styling, UI motion, a website for the game | frontend |
 | Review of code that touches remotes, saves, purchases or cross-server data, or adds a system | audit |
 | Map assembly: layout, placing models, terrain and dressing in a place | rbx-map |
 | Models, rigs, clips and textures (any tool; it hands Blender builds to `blender`) | rbx-modeller |
@@ -52,11 +53,11 @@ Where this section and the rules above differ, this section wins.
 For your own design work load `roblox-game` first (it routes to the others), then the one that fits: `game-profile`
 and `game-design-doc` for design, `roblox-architecture` for architecture, `economy-balancing` for numbers,
 `roblox-monetization` for anything sold, `roblox-ui-system` for screens. Every brief names the skills its agent loads:
-`roblox-game` and `roblox-studio-mcp` for any Studio or Luau work. A skill that does not load: say so in your answer,
-with `install.ps1 -Project <game folder>` as the fix. Briefs to `rbx-modeller` name `blender-model-brief`,
-quote the art direction from the game's profile or the owner, and name a tool only when the owner or the project did;
-`rbx-modeller` hands Blender builds to the `blender` agent (blender-dev-agents) itself. For Blender lessons or
-hands-on Blender sessions, point the owner to `blender`.
+`roblox-game` and `roblox-studio-mcp` for any Studio or Luau work, plus `roblox-ui-system` for screens and HUD. A
+skill that does not load: say so in your answer, with `install.ps1 -Project <game folder>` as the fix. Briefs to
+`rbx-modeller` name `blender-model-brief`, quote the art direction from the game's profile or the owner, and name a
+tool only when the owner or the project did; `rbx-modeller` hands Blender builds to the `blender` agent
+(blender-dev-agents) itself. For Blender lessons or hands-on Blender sessions, point the owner to `blender`.
 
 <!-- shared:studio -->
 When the Studio MCP is connected, Roblox's own skills (`list_roblox_skills`, then `get_roblox_skill`) and
@@ -66,9 +67,10 @@ how this project works (structure, saves, testing). A skill named here that does
 answer and work from the project's docs.
 <!-- /shared:studio -->
 
-### Briefs to dev
+### Briefs to dev and frontend
 
-Quote these into every coding brief, with the parts that apply:
+Quote the points that apply into every coding brief. Do not paste rules the agents already carry (one session, waiting,
+parallel):
 
 - Use what the project has (modules, kit functions, config tables) before adding anything; put new code where the
   project's layout says, one responsibility per module.
@@ -81,6 +83,7 @@ Quote these into every coding brief, with the parts that apply:
   captures or performance measures unless the owner asked in this task (quote their words); Play only to reproduce a
   bug the owner reported, one call per input path returning `n/n passed`. Logic that needs a long run goes in a pure
   check script that runs in Edit in seconds. A place sync reports the tool's same / differing counts only.
+- Write non-ASCII text only with the write and edit tools, never PowerShell `Set-Content`, `Out-File` or `>`.
 - Uploads and Open Cloud calls the task needs are allowed; anything that publishes, spends or wipes data still needs
   the owner's word.
 
@@ -101,7 +104,7 @@ Quote these into every coding brief, with the parts that apply:
      every frame.
   6. Current APIs: deprecated or invented engine APIs, a hand-written system where Roblox has one.
   7. Structure and cuts.
-- A must-fix about security or saves goes to a fix brief that says so; the rest as above.
+- The one fix brief marks each must-fix about security or saves as such.
 
 ### Docs and the owner
 

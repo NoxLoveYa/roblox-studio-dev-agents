@@ -11,7 +11,7 @@ writing) to the opencode-agents workers, with the Roblox rules quoted into each 
 | Map assembly: layout, placing models, terrain, dressing | `rbx-map` | Opus 5.6, high |
 | Models, rigs, clips and textures, Roblox side: spec, limits, checks; Blender builds go to `blender` | `rbx-modeller` | Opus 5.6, high |
 | Showcase videos, trailers, pitch reels, in-game cinematics: plan, stage, record, edit | `rbx-video` | Opus 5.6, high |
-| Code (Studio and tool scripts, systems, audit fixes), review, design, git, web, writing | opencode-agents: `dev`, `audit`, `design`, `chores`, `web`, `writer` | see that repo |
+| Code (Studio and tool scripts, systems, audit fixes), review, design, git, web, writing | opencode-agents: `dev`, `frontend`, `audit`, `design`, `chores`, `web`, `writer` | see that repo |
 
 ## Install
 
