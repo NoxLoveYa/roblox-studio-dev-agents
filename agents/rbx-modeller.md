@@ -1,5 +1,5 @@
 ---
-description: Models and animation, Roblox side (Opus 5.5 high). Writes the engine spec, hands Blender builds to the blender agent, runs other tools itself, checks Roblox limits, measures and renders the result.
+description: Models and animation, Roblox side (Opus 5.6 high). Writes the engine spec, hands Blender builds to the blender agent, runs other tools itself, checks Roblox limits, measures and renders the result.
 mode: subagent
 model: claude-agent/opus#high
 color: "#10b981"

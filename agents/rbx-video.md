@@ -1,5 +1,5 @@
 ---
-description: Showcase video and cinematics subagent (Opus 5.5 high). Plans, stages, records and edits videos of a Roblox experience from Studio, and designs in-game cinematic shots.
+description: Showcase video and cinematics subagent (Opus 5.6 high). Plans, stages, records and edits videos of a Roblox experience from Studio, and designs in-game cinematic shots.
 mode: subagent
 model: claude-agent/opus#high
 color: "#ec4899"

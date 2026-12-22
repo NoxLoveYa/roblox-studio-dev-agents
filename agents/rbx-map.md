@@ -1,5 +1,5 @@
 ---
-description: Map assembly subagent (Opus 5.5 high). Layout, placing models, terrain and dressing in a place.
+description: Map assembly subagent (Opus 5.6 high). Layout, placing models, terrain and dressing in a place.
 mode: subagent
 model: claude-agent/opus#high
 color: "#f59e0b"

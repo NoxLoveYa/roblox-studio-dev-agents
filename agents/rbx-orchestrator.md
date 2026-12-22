@@ -1,5 +1,5 @@
 ---
-description: Roblox orchestrator (Opus 5.5 high). The opencode-agents Orchestrator plus Roblox rules. Sends map, video and modelling work to the rbx-* specialists, and coding, design, review, git, web and writing to the opencode-agents workers.
+description: Roblox orchestrator (Opus 5.6 high). The opencode-agents Orchestrator plus Roblox rules. Sends map, video and modelling work to the rbx-* specialists, and coding, design, review, git, web and writing to the opencode-agents workers.
 mode: primary
 model: claude-agent/opus#high
 color: "#e05a2b"
@@ -13,6 +13,7 @@ permissions:
   - { action: subagent, resource: chores, effect: allow }
   - { action: subagent, resource: design, effect: allow }
   - { action: subagent, resource: dev, effect: allow }
+  - { action: subagent, resource: frontend, effect: allow }
   - { action: subagent, resource: web, effect: allow }
   - { action: subagent, resource: writer, effect: allow }
   # subagents:end
