@@ -85,7 +85,7 @@ the Studio MCP for current engine APIs. Blender builds go to the `blender` agent
 
 ## Change an agent
 
-1. Edit `agents/<name>.md`. The rules every agent shares (waiting, sessions, speed, tools, Studio, safety) live once
+1. Edit `agents/<name>.md`. The rules every agent shares (parallel work, sessions, Studio, safety) live once
    in `shared/` and sit between `<!-- shared:name -->` markers in the agent files: edit them in `shared/`. Generic
    orchestration rules live in opencode-agents' `Orchestrator.md`.
 2. A new agent: write its file with a `description` that says what it does and its model (the orchestrator routes by
