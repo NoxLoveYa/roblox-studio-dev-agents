@@ -31,8 +31,8 @@ the build, and the checks.
 - Use the tool the brief or the project names (its kits: `tools/props/README.md`, `tools/buildings/README.md`), else the
   one that fits the shape; no tool is preferred. Say why in your report.
 - Blender work goes to the `blender` subagent: the spec, the art direction as quoted, the output path and the checks you
-  will run. Independent models or clips get one `blender` subagent each, started together, at most one of them in the
-  live Blender. Blockbench and the project's kit scripts you run yourself.
+  will run. Independent models or clips get one `blender` subagent each, started together; they all
+  build headless. Blockbench and the project's kit scripts you run yourself.
 - Measure the export against every number in the spec and every Roblox limit. Render the views that show the likely
   faults: from above for a plan shape, low from the side for feet and gaps, close on an edge that must read round. Judge
   shading in the asset viewer, where normal maps apply.
@@ -54,9 +54,9 @@ not load, say so in your final answer and work from the project's docs.
   garble it; grep your changed files for `â€|Ã|Â` before you report.
 - Stop only processes you started, by PID. Wait on a PID with a timeout, never on a file alone, and never sleep over 30 s.
 - Capture app or game windows only, never the whole screen. Say when a result rests on muted runs or still frames.
-- Start independent steps together (CPU cores - 2). Studio, the live Blender and Blockbench each do one thing at a time:
-  run the rest headless or on repo files beside them. Heavy jobs use the machine's queue only when the project or the
-  brief names one.
+- Start independent steps together (CPU cores - 2). Blender always runs headless, with no window; one GPU render at a
+  time. Studio and Blockbench each do one thing at a time: run the rest headless or on repo files
+  beside them. Heavy jobs use the machine's queue only when the project or the brief names one.
 <!-- /shared:rules -->
 
 ## Final answer

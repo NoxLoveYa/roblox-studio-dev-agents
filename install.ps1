@@ -8,8 +8,7 @@ Installs the opencode-agents pack (submodule) into ~/.config/opencode and remove
 
 .EXAMPLE
 ./install.ps1 -Project <path-to-your-game>
-Also turns on, for that game only, the rbx-* agents, the Game Maker skills and the Roblox Studio and Blender MCP
-servers.
+Also turns on, for that game only, the rbx-* agents, the Game Maker skills and the Roblox Studio MCP server.
 
 .EXAMPLE
 ./install.ps1 -GlobalSkills -Link
@@ -123,7 +122,7 @@ $retired + @($agents | ForEach-Object BaseName) | ForEach-Object { Join-Path $co
     Where-Object { Test-Path $_ } | ForEach-Object { Remove-Item $_; "removed global $(Split-Path $_ -Leaf)" }
 
 if (-not $GlobalSkills -and -not $Project) {
-    "next: ./install.ps1 -Project <game folder> turns the rbx-* agents, the skills and the Studio and Blender tools on for a game"
+    "next: ./install.ps1 -Project <game folder> turns the rbx-* agents, the skills and the Studio tools on for a game"
     return
 }
 
@@ -190,14 +189,6 @@ foreach ($folder in $Project) {
         $servers += '"Roblox_Studio": { "type": "local", "command": ["cmd.exe", "/c", ' + (ConvertTo-JsonString $studio) +
             '], "timeout": { "catalog": 60000 } }'
 
-        $blender = Get-Command blender-mcp -ErrorAction SilentlyContinue
-        $blenderCommand = if ($blender) { ConvertTo-JsonString $blender.Source }
-            elseif (Get-Command uvx -ErrorAction SilentlyContinue) { '"uvx", "blender-mcp"' }
-        if ($blenderCommand) {
-            $servers += '"blender": { "type": "local", "command": [' + $blenderCommand + '], "timeout": { "catalog": 60000 } }'
-        } else {
-            Write-Warning "blender-mcp is not installed (pip install blender-mcp): the Blender server was left out."
-        }
         if ($Blockbench) {
             $servers += '"blockbench": { "type": "remote", "url": "http://localhost:3000/bb-mcp", "oauth": false }'
         }

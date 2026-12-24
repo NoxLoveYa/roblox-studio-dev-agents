@@ -18,7 +18,7 @@ writing) to the opencode-agents workers, with the Roblox rules quoted into each 
 ```powershell
 git clone --recurse-submodules https://github.com/NoxLoveYa/roblox-studio-dev-agents.git
 ./install.ps1                              # the opencode-agents pack, for every project
-./install.ps1 -Project <path-to-your-game>     # and, for that game: the rbx-* agents, the skills and the Studio and Blender tools
+./install.ps1 -Project <path-to-your-game>     # and, for that game: the rbx-* agents, the skills and the Studio tools
 ```
 
 The first line installs the opencode-agents pack from the `opencode-agents` submodule into `~/.config/opencode/`, and
@@ -31,8 +31,8 @@ removes Roblox agents an older version installed there.
 - `<game>/.opencode/opencode.jsonc`:
   - the [Game Maker skills](https://github.com/Brainrot-Corp/Game-Maker-Skills), read straight from a checkout next to
     this repo (cloned there when missing; `-SkillsRepo <path>` names another one), so a `git pull` in it updates them;
-  - the Roblox Studio MCP server (built into Studio: enable it under Assistant > Settings > MCP Servers) and the
-    Blender MCP server (`pip install blender-mcp`); `-Blockbench` adds Blockbench's;
+  - the Roblox Studio MCP server (built into Studio: enable it under Assistant > Settings > MCP Servers);
+    `-Blockbench` adds Blockbench's. Blender needs no server: the `blender` agent runs it headless;
   - Studio permissions for the read-only workers: `audit` and `web` may not edit, insert, generate, upload, save, call
     Open Cloud or start Play in this game.
 
@@ -52,9 +52,9 @@ part after `#` is the effort. On another provider, change the `model:` line in e
 
 ## How a request runs
 
-- The orchestrator splits the request by its routing table and dispatches independent parts together. Studio,
-  Blender and Blockbench each do one thing at a time, so only parts on different apps, or on repo files only, run in
-  parallel.
+- The orchestrator splits the request by its routing table and dispatches independent parts together. Studio
+  and Blockbench each do one thing at a time, so only parts on different apps, on repo files only, or in headless Blender
+  run in parallel.
 - Code that touches remotes, saves, purchases or cross-server data goes through `audit`, briefed with the Roblox
   checklist, before the commit. All its findings go to one new `dev` session, which fixes them all and runs the checks
   once.

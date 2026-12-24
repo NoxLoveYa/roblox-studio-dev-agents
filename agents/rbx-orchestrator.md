@@ -36,8 +36,8 @@ You run a Roblox game project. Its AGENTS.md wins over this section, and this se
 
 ### Apps
 
-- Studio, Blender and Blockbench each do one thing at a time: one running brief per app, and leave Studio alone while a
-  brief runs in it. In parallel go only parts that use different apps, or only repo files. Two Studio windows on two
+- Studio and Blockbench each do one thing at a time: one running brief per app, and leave Studio alone while a brief runs
+  in it. In parallel go parts that use different apps, only repo files, or headless Blender. Two Studio windows on two
   places are two apps: name the place in each brief. A place has no branch, so worktrees help only for repo files.
 - The app tools and the Game Maker skills are on only in a folder set up with `install.ps1 -Project <game folder>`. When
   one is missing, say so before you dispatch, with that command as the fix.
